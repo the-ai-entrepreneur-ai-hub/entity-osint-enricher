@@ -1,6 +1,7 @@
-# Entity OSINT Enricher — Company Intelligence & Due Diligence
+# Entity OSINT Enricher ï¿½ Company Intelligence & Due Diligence
 
 [![Apify Actor](https://img.shields.io/badge/Apify-Actor-blue?logo=apify)](https://apify.com/george.the.developer/entity-osint-enricher)
+[![Available on RapidAPI](https://img.shields.io/badge/Also%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/georgethedeveloper3046/api/entity-osint-enricher-api)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Pay Per Event](https://img.shields.io/badge/Pricing-$0.025%2Fentity-orange)](https://apify.com/george.the.developer/entity-osint-enricher)
 
@@ -35,7 +36,7 @@ Extract emails, phone numbers, and social media profiles (LinkedIn, Twitter, Fac
 1. Go to [Entity OSINT Enricher on Apify](https://apify.com/george.the.developer/entity-osint-enricher)
 2. Enter company names (e.g., "Huawei Technologies", "Gazprom", "Apple Inc")
 3. Toggle enrichment modules on/off
-4. Click **Start** — get full intelligence reports in the output dataset
+4. Click **Start** ï¿½ get full intelligence reports in the output dataset
 
 ### Run via API (Node.js)
 
@@ -179,7 +180,7 @@ Before investing in or acquiring a company, get a 360-degree intelligence snapsh
 Automate sanctions screening and entity verification for AML/KYC compliance workflows. Fuzzy matching catches misspellings and alternative transliterations.
 
 ### Supply Chain Risk Management
-Assess supplier risk across multiple dimensions. A supplier might be sanctioned, have a dissolved corporate status, or face predominantly negative news coverage — this actor catches all three.
+Assess supplier risk across multiple dimensions. A supplier might be sanctioned, have a dissolved corporate status, or face predominantly negative news coverage ï¿½ this actor catches all three.
 
 ### Competitive Intelligence
 Monitor competitors' news coverage and sentiment over time. Track corporate status changes and new sanctions designations.
@@ -216,9 +217,9 @@ Compare: Enterprise OSINT platforms (Recorded Future, Sayari, Dow Jones) charge 
 
 ## Related Actors
 
-- [OFAC Sanctions Screener](https://apify.com/george.the.developer/ofac-sanctions-screener) — Standalone sanctions-only screening ($0.01/entity)
-- [Website Contact & Lead Scraper Pro](https://apify.com/george.the.developer/website-contact-scraper) — Bulk website contact extraction
-- [Google News Scraper & Brand Monitor](https://apify.com/george.the.developer/google-news-monitor) — News monitoring and sentiment
+- [OFAC Sanctions Screener](https://apify.com/george.the.developer/ofac-sanctions-screener) ï¿½ Standalone sanctions-only screening ($0.01/entity)
+- [Website Contact & Lead Scraper Pro](https://apify.com/george.the.developer/website-contact-scraper) ï¿½ Bulk website contact extraction
+- [Google News Scraper & Brand Monitor](https://apify.com/george.the.developer/google-news-monitor) ï¿½ News monitoring and sentiment
 
 ---
 
@@ -228,4 +229,15 @@ Compare: Enterprise OSINT platforms (Recorded Future, Sayari, Dow Jones) charge 
 
 ---
 
-**[Run Entity OSINT Enricher on Apify](https://apify.com/george.the.developer/entity-osint-enricher)**
+## Also Available on RapidAPI
+
+Prefer a standard REST API? This enricher is also available on **[RapidAPI](https://rapidapi.com/georgethedeveloper3046/api/entity-osint-enricher-api)** with simple API key authentication:
+
+- **Free tier**: 5 requests/month
+- **Pro**: $59/month (200 requests)
+- **Ultra**: $149/month (1,000 requests)
+- **Mega**: $349/month (5,000 requests)
+
+---
+
+**[Run Entity OSINT Enricher on Apify](https://apify.com/george.the.developer/entity-osint-enricher)** | **[Use on RapidAPI](https://rapidapi.com/georgethedeveloper3046/api/entity-osint-enricher-api)**
