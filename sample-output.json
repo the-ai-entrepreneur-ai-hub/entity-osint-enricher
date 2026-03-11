@@ -1,0 +1,56 @@
+[
+  {
+    "entity": "Huawei Technologies",
+    "displayName": "Huawei Technologies",
+    "overallRiskLevel": "MEDIUM",
+    "sanctions": {
+      "isSanctioned": true,
+      "riskLevel": "MEDIUM",
+      "topConfidence": 72,
+      "matches": [
+        {
+          "matchedName": "HUAWEI TECHNOLOGIES CO., LTD.",
+          "confidence": 72,
+          "programs": ["CHINA-EO13959"],
+          "aliases": ["HUAWEI"],
+          "entityType": "entity"
+        }
+      ],
+      "sdnListDate": "03/09/2026"
+    },
+    "corporate": {
+      "legalName": "HUAWEI TECHNOLOGIES CO., LTD.",
+      "companyNumber": "440301503201952",
+      "jurisdiction": "CN",
+      "status": "Active",
+      "incorporationDate": "1987-09-15",
+      "registeredAddress": "Bantian, Longgang District, Shenzhen",
+      "source": "Shenzhen Administration for Market Regulation"
+    },
+    "news": {
+      "articleCount": 10,
+      "sentiment": {
+        "summary": "Predominantly neutral",
+        "negative": 2,
+        "positive": 3,
+        "neutral": 5
+      },
+      "articles": [
+        {
+          "title": "Huawei launches new chip production facility",
+          "source": "Reuters",
+          "publishedAt": "Mon, 10 Mar 2026 14:30:00 GMT"
+        }
+      ]
+    },
+    "contacts": {
+      "emails": ["support@huawei.com"],
+      "phones": ["+1-972-882-8888"],
+      "socialMedia": {
+        "linkedin": "https://linkedin.com/company/huawei",
+        "twitter": "https://twitter.com/Huawei"
+      }
+    },
+    "enrichedAt": "2026-03-11T00:00:00.000Z"
+  }
+]
