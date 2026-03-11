@@ -1,56 +1,208 @@
 [
-  {
-    "entity": "Huawei Technologies",
-    "displayName": "Huawei Technologies",
-    "overallRiskLevel": "MEDIUM",
-    "sanctions": {
-      "isSanctioned": true,
-      "riskLevel": "MEDIUM",
-      "topConfidence": 72,
-      "matches": [
-        {
-          "matchedName": "HUAWEI TECHNOLOGIES CO., LTD.",
-          "confidence": 72,
-          "programs": ["CHINA-EO13959"],
-          "aliases": ["HUAWEI"],
-          "entityType": "entity"
-        }
-      ],
-      "sdnListDate": "03/09/2026"
+    {
+        "entity": "Huawei Technologies",
+        "displayName": "Huawei Technologies",
+        "overallRiskLevel": "MEDIUM",
+        "sanctions": {
+            "isSanctioned": true,
+            "riskLevel": "MEDIUM",
+            "topConfidence": 72,
+            "matches": [
+                {
+                    "matchedName": "HUAWEI TECHNOLOGIES CO., LTD.",
+                    "confidence": 72,
+                    "programs": [
+                        "CHINA-EO13959"
+                    ],
+                    "aliases": [
+                        "HUAWEI"
+                    ],
+                    "entityType": "entity"
+                }
+            ],
+            "sdnListDate": "03/09/2026"
+        },
+        "corporate": {
+            "legalName": "HUAWEI TECHNOLOGIES CO., LTD.",
+            "companyNumber": "440301503201952",
+            "jurisdiction": "CN",
+            "status": "Active",
+            "incorporationDate": "1987-09-15",
+            "companyType": "Limited Liability Company",
+            "registeredAddress": "Bantian, Longgang District, Shenzhen",
+            "source": "Shenzhen Administration for Market Regulation"
+        },
+        "news": {
+            "articleCount": 10,
+            "sentiment": {
+                "summary": "Predominantly neutral",
+                "negative": 2,
+                "positive": 3,
+                "neutral": 5
+            },
+            "articles": [
+                {
+                    "title": "Huawei launches new chip production facility",
+                    "source": "Reuters",
+                    "publishedAt": "Mon, 10 Mar 2026 14:30:00 GMT",
+                    "snippet": "Huawei Technologies announced plans to expand domestic chip manufacturing capabilities..."
+                },
+                {
+                    "title": "US tightens export controls on Huawei suppliers",
+                    "source": "Bloomberg",
+                    "publishedAt": "Sun, 09 Mar 2026 08:15:00 GMT",
+                    "snippet": "The Biden administration issued new restrictions targeting suppliers of Huawei..."
+                },
+                {
+                    "title": "Huawei reports 12% revenue growth in Q4 2025",
+                    "source": "Financial Times",
+                    "publishedAt": "Fri, 07 Mar 2026 16:45:00 GMT",
+                    "snippet": "Despite ongoing sanctions, Huawei reported strong quarterly earnings..."
+                }
+            ]
+        },
+        "contacts": {
+            "emails": [
+                "support@huawei.com"
+            ],
+            "phones": [
+                "+1-972-882-8888"
+            ],
+            "socialMedia": {
+                "linkedin": "https://linkedin.com/company/huawei",
+                "twitter": "https://twitter.com/Huawei",
+                "youtube": "https://youtube.com/user/HuaweiDevices"
+            }
+        },
+        "enrichedAt": "2026-03-11T12:00:00.000Z"
     },
-    "corporate": {
-      "legalName": "HUAWEI TECHNOLOGIES CO., LTD.",
-      "companyNumber": "440301503201952",
-      "jurisdiction": "CN",
-      "status": "Active",
-      "incorporationDate": "1987-09-15",
-      "registeredAddress": "Bantian, Longgang District, Shenzhen",
-      "source": "Shenzhen Administration for Market Regulation"
+    {
+        "entity": "Gazprom",
+        "displayName": "Gazprom",
+        "overallRiskLevel": "CRITICAL",
+        "sanctions": {
+            "isSanctioned": true,
+            "riskLevel": "CRITICAL",
+            "topConfidence": 95,
+            "matches": [
+                {
+                    "matchedName": "PUBLIC JOINT STOCK COMPANY GAZPROM",
+                    "confidence": 95,
+                    "programs": [
+                        "RUSSIA-EO14024"
+                    ],
+                    "aliases": [
+                        "GAZPROM",
+                        "PAO GAZPROM",
+                        "GAZPROM OAO"
+                    ],
+                    "entityType": "entity"
+                }
+            ],
+            "sdnListDate": "03/09/2026"
+        },
+        "corporate": {
+            "legalName": "PUBLIC JOINT STOCK COMPANY GAZPROM",
+            "companyNumber": "1027700070518",
+            "jurisdiction": "RU",
+            "status": "Active",
+            "incorporationDate": "1993-11-25",
+            "companyType": "Public Joint Stock Company",
+            "registeredAddress": "16 Nametkina St., Moscow, 117997",
+            "source": "Federal Tax Service of Russia"
+        },
+        "news": {
+            "articleCount": 8,
+            "sentiment": {
+                "summary": "Predominantly negative",
+                "negative": 5,
+                "positive": 1,
+                "neutral": 2
+            },
+            "articles": [
+                {
+                    "title": "EU expands sanctions on Russian energy companies",
+                    "source": "BBC News",
+                    "publishedAt": "Tue, 11 Mar 2026 10:00:00 GMT",
+                    "snippet": "The European Union has added new restrictions on Gazprom and related entities..."
+                },
+                {
+                    "title": "Gazprom profits plunge amid European gas pivot",
+                    "source": "The Wall Street Journal",
+                    "publishedAt": "Mon, 10 Mar 2026 09:20:00 GMT",
+                    "snippet": "Gazprom reported a significant decline in revenue as European buyers diversify..."
+                }
+            ]
+        },
+        "contacts": {
+            "emails": [
+                "gazprom@gazprom.ru"
+            ],
+            "phones": [
+                "+7-495-719-3001"
+            ],
+            "socialMedia": {
+                "linkedin": "https://linkedin.com/company/gazprom"
+            }
+        },
+        "enrichedAt": "2026-03-11T12:00:05.000Z"
     },
-    "news": {
-      "articleCount": 10,
-      "sentiment": {
-        "summary": "Predominantly neutral",
-        "negative": 2,
-        "positive": 3,
-        "neutral": 5
-      },
-      "articles": [
-        {
-          "title": "Huawei launches new chip production facility",
-          "source": "Reuters",
-          "publishedAt": "Mon, 10 Mar 2026 14:30:00 GMT"
-        }
-      ]
-    },
-    "contacts": {
-      "emails": ["support@huawei.com"],
-      "phones": ["+1-972-882-8888"],
-      "socialMedia": {
-        "linkedin": "https://linkedin.com/company/huawei",
-        "twitter": "https://twitter.com/Huawei"
-      }
-    },
-    "enrichedAt": "2026-03-11T00:00:00.000Z"
-  }
+    {
+        "entity": "Apple Inc",
+        "displayName": "Apple Inc",
+        "overallRiskLevel": "CLEAR",
+        "sanctions": {
+            "isSanctioned": false,
+            "riskLevel": "CLEAR",
+            "topConfidence": 0,
+            "matches": [],
+            "sdnListDate": "03/09/2026"
+        },
+        "corporate": {
+            "legalName": "APPLE INC.",
+            "companyNumber": "C0806592",
+            "jurisdiction": "US-CA",
+            "status": "Active",
+            "incorporationDate": "1977-01-03",
+            "companyType": "Corporation",
+            "registeredAddress": "One Apple Park Way, Cupertino, CA 95014",
+            "source": "California Secretary of State"
+        },
+        "news": {
+            "articleCount": 10,
+            "sentiment": {
+                "summary": "Predominantly positive",
+                "negative": 1,
+                "positive": 6,
+                "neutral": 3
+            },
+            "articles": [
+                {
+                    "title": "Apple unveils next-generation AI features for iPhone",
+                    "source": "The Verge",
+                    "publishedAt": "Mon, 10 Mar 2026 18:00:00 GMT",
+                    "snippet": "Apple announced a suite of new AI-powered features coming to iOS 20..."
+                },
+                {
+                    "title": "Apple reaches $4 trillion market cap milestone",
+                    "source": "CNBC",
+                    "publishedAt": "Fri, 07 Mar 2026 14:30:00 GMT",
+                    "snippet": "Apple Inc. became the first company to sustain a $4 trillion market capitalization..."
+                }
+            ]
+        },
+        "contacts": {
+            "emails": [],
+            "phones": [
+                "+1-800-275-2273"
+            ],
+            "socialMedia": {
+                "linkedin": "https://linkedin.com/company/apple",
+                "twitter": "https://twitter.com/Apple",
+                "youtube": "https://youtube.com/user/Apple",
+                "facebook": "https://facebook.com/apple"
+            }
+        },
+        "enrichedAt": "2026-03-11T12:00:10.000Z"
+    }
 ]
