@@ -1,243 +1,125 @@
-# Entity OSINT Enricher � Company Intelligence & Due Diligence
+# Entity OSINT Enricher: Company Due Diligence in One API Call
 
-[![Apify Actor](https://img.shields.io/badge/Apify-Actor-blue?logo=apify)](https://apify.com/george.the.developer/entity-osint-enricher)
-[![Available on RapidAPI](https://img.shields.io/badge/Also%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/georgethedeveloper3046/api/entity-osint-enricher-api)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Pay Per Event](https://img.shields.io/badge/Pricing-$0.025%2Fentity-orange)](https://apify.com/george.the.developer/entity-osint-enricher)
+Input a company name. Get back sanctions check, corporate registry lookup, news signals, and risk flags. Built for compliance, KYC, and due diligence teams who need one consolidated result instead of five tab-switching workflows.
 
-Comprehensive entity intelligence combining **OFAC sanctions screening**, **corporate registry lookup**, **news sentiment analysis**, and **website contact extraction**. One API call, full due diligence.
+[![Run on Apify](https://img.shields.io/badge/Apify-Run%20Actor-0572B8)](https://apify.com/george.the.developer/entity-osint-enricher)
 
-Enterprise OSINT platforms charge $10,000-$50,000+/year. This does the same core intelligence work for **$0.025 per entity**.
+## The job this does
 
-**[Run on Apify](https://apify.com/george.the.developer/entity-osint-enricher)** | **[API Docs](https://docs.apify.com/api/v2)** | **[Examples](examples/)**
+Due diligence on a company name normally means:
 
----
+1. OFAC sanctions list search
+2. Corporate registry lookup (regional, varies by country)
+3. News and adverse media scan
+4. Typical "any connection to a risky party" checks
 
-## 4 Enrichment Modules
+Five tabs, five different UIs, five different output formats. This actor runs all of them from one input and returns one structured JSON blob.
 
-### 1. OFAC Sanctions Screening
-Screen entities against the US Treasury OFAC SDN list (18,000+ sanctioned entities). Uses fuzzy matching with business-suffix stripping to catch misspellings, transliterations, and alternative names while minimizing false positives.
+## How it works
 
-### 2. Corporate Registry Lookup
-Query OpenCorporates for company registration data from 180+ jurisdictions. Get the legal name, jurisdiction, incorporation date, company type, status (Active/Dissolved/Struck Off), and registered address.
-
-### 3. News Sentiment Analysis
-Aggregate recent Google News articles about each entity. Compute sentiment distribution (positive/negative/neutral) for quick risk assessment. Track 1-50 articles per entity.
-
-### 4. Website Contact Extraction
-Extract emails, phone numbers, and social media profiles (LinkedIn, Twitter, Facebook, YouTube) from entity websites. Automatically discovers contact/about pages.
-
----
-
-## Quick Start
-
-### Run via Apify Console
-
-1. Go to [Entity OSINT Enricher on Apify](https://apify.com/george.the.developer/entity-osint-enricher)
-2. Enter company names (e.g., "Huawei Technologies", "Gazprom", "Apple Inc")
-3. Toggle enrichment modules on/off
-4. Click **Start** � get full intelligence reports in the output dataset
-
-### Run via API (Node.js)
-
-```javascript
-import { ApifyClient } from 'apify-client';
-
-const client = new ApifyClient({ token: 'YOUR_APIFY_TOKEN' });
-
-const run = await client.actor('george.the.developer/entity-osint-enricher').call({
-    entities: ['Huawei Technologies', 'Gazprom'],
-    enableSanctions: true,
-    enableCorporateRegistry: true,
-    enableNews: true,
-    enableContacts: true,
-    matchThreshold: 70,
-    maxNewsArticles: 10,
-});
-
-const { items } = await client.dataset(run.defaultDatasetId).listItems();
-items.forEach(item => {
-    console.log(`${item.entity}: Risk=${item.overallRiskLevel}`);
-    console.log(`  Sanctions: ${item.sanctions?.status}`);
-    console.log(`  Corporate: ${item.corporate?.legalName}`);
-    console.log(`  News: ${item.news?.articleCount} articles`);
-});
+```mermaid
+flowchart LR
+    A[Entity name] --> B[Parallel OSINT checks]
+    B --> C1[OFAC sanctions screening]
+    B --> C2[Corporate registry search]
+    B --> C3[Google News adverse media]
+    B --> C4[Wikipedia summary]
+    C1 --> D[Risk signal aggregator]
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    D --> E[Normalized JSON + overall risk flag]
 ```
 
-### Run via API (Python)
-
-```python
-from apify_client import ApifyClient
-
-client = ApifyClient("YOUR_APIFY_TOKEN")
-
-run = client.actor("george.the.developer/entity-osint-enricher").call(run_input={
-    "entities": ["Huawei Technologies", "Gazprom"],
-    "enableSanctions": True,
-    "enableCorporateRegistry": True,
-    "enableNews": True,
-    "enableContacts": True,
-})
-
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
-    print(f"{item['entity']}: Risk={item['overallRiskLevel']}")
-```
-
-See more examples in the [`examples/`](examples/) directory, including MCP/AI agent integration.
-
----
-
-## Input Parameters
-
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `entities` | string[] | Yes | - | Company names or domains to investigate |
-| `enableSanctions` | boolean | No | `true` | Check against OFAC SDN sanctions list |
-| `enableCorporateRegistry` | boolean | No | `true` | Look up registration via OpenCorporates |
-| `enableNews` | boolean | No | `true` | Aggregate recent Google News + sentiment |
-| `enableContacts` | boolean | No | `true` | Extract emails, phones, social from website |
-| `matchThreshold` | integer | No | `70` | Sanctions fuzzy match confidence threshold (0-100) |
-| `maxNewsArticles` | integer | No | `10` | Max news articles per entity (1-50) |
-| `proxyConfiguration` | object | No | - | Apify proxy config for website scraping |
-
----
-
-## Output Example
-
-Each entity produces a structured intelligence report:
+## Input
 
 ```json
 {
-    "entity": "Huawei Technologies",
-    "displayName": "Huawei Technologies",
-    "overallRiskLevel": "MEDIUM",
-    "sanctions": {
-        "isSanctioned": true,
-        "riskLevel": "MEDIUM",
-        "topConfidence": 72,
-        "matches": [
-            {
-                "matchedName": "HUAWEI TECHNOLOGIES CO., LTD.",
-                "confidence": 72,
-                "programs": ["CHINA-EO13959"],
-                "aliases": ["HUAWEI"],
-                "entityType": "entity"
-            }
-        ],
-        "sdnListDate": "03/09/2026"
-    },
-    "corporate": {
-        "legalName": "HUAWEI TECHNOLOGIES CO., LTD.",
-        "companyNumber": "440301503201952",
-        "jurisdiction": "CN",
-        "status": "Active",
-        "incorporationDate": "1987-09-15",
-        "registeredAddress": "Bantian, Longgang District, Shenzhen",
-        "source": "Shenzhen Administration for Market Regulation"
-    },
-    "news": {
-        "articleCount": 10,
-        "sentiment": {
-            "summary": "Predominantly neutral",
-            "negative": 2,
-            "positive": 3,
-            "neutral": 5
-        },
-        "articles": [
-            {
-                "title": "Huawei launches new chip production facility",
-                "source": "Reuters",
-                "publishedAt": "Mon, 10 Mar 2026 14:30:00 GMT",
-                "snippet": "Huawei Technologies announced plans to expand..."
-            }
-        ]
-    },
-    "contacts": {
-        "emails": ["support@huawei.com"],
-        "phones": ["+1-972-882-8888"],
-        "socialMedia": {
-            "linkedin": "https://linkedin.com/company/huawei",
-            "twitter": "https://twitter.com/Huawei"
-        }
-    },
-    "enrichedAt": "2026-03-11T12:00:00.000Z"
+  "entityName": "Acme Corporation",
+  "country": "US",
+  "includeNews": true,
+  "includeSanctions": true,
+  "includeRegistry": true
 }
 ```
 
-See [`sample-output.json`](sample-output.json) for a full multi-entity example.
+| Field | Type | Description |
+|---|---|---|
+| entityName | String | Company or legal entity name |
+| country | String | ISO country code for registry lookup |
+| includeNews | Boolean | Pull recent Google News articles |
+| includeSanctions | Boolean | Run OFAC screening |
+| includeRegistry | Boolean | Attempt corporate registry match |
 
----
+## Output
 
-## Use Cases
+```json
+{
+  "entity": "Acme Corporation",
+  "overallRiskFlag": "low",
+  "sanctions": {
+    "matched": false,
+    "sourceList": "OFAC SDN",
+    "checkedAt": "2026-04-18T09:00:00Z"
+  },
+  "registry": {
+    "matched": true,
+    "registrationNumber": "12345678",
+    "incorporationDate": "2015-03-12",
+    "status": "active",
+    "jurisdiction": "Delaware"
+  },
+  "adverseMedia": [
+    { "title": "Acme Corp announces Q1 results", "source": "Reuters", "date": "2026-04-10", "sentiment": "neutral" }
+  ],
+  "wikipediaSummary": "Acme Corporation is a fictional American...",
+  "scrapedAt": "2026-04-18T09:00:00Z"
+}
+```
 
-### Vendor & Third-Party Due Diligence
-Screen business partners, vendors, and customers before signing contracts. Catch sanctioned entities, dissolved companies, and negative news in one report.
+## Use cases
 
-### M&A Research & Pre-Investment
-Before investing in or acquiring a company, get a 360-degree intelligence snapshot: sanctions status, corporate registration, recent news sentiment, and contact information.
+**KYC onboarding.** Every new enterprise customer gets screened through this actor before the legal team signs off. What used to be a 30-minute analyst task is a 15-second API call.
 
-### Compliance & KYC
-Automate sanctions screening and entity verification for AML/KYC compliance workflows. Fuzzy matching catches misspellings and alternative transliterations.
+**Vendor due diligence.** Before signing a vendor contract, check sanctions and adverse media in one shot. File the JSON output to your compliance audit trail.
 
-### Supply Chain Risk Management
-Assess supplier risk across multiple dimensions. A supplier might be sanctioned, have a dissolved corporate status, or face predominantly negative news coverage � this actor catches all three.
+**Investment screening.** Pre-screen companies in your deal pipeline. Flag anything with sanctions hits or adverse media before your investment team spends time on a deep dive.
 
-### Competitive Intelligence
-Monitor competitors' news coverage and sentiment over time. Track corporate status changes and new sanctions designations.
-
-### AI Agent Compliance Pipelines
-Let AI agents (Claude, GPT, CrewAI, LangChain) automatically research entities via the Apify MCP Server as part of automated compliance or research workflows. See [`examples/mcp-integration.md`](examples/mcp-integration.md).
-
----
+**Compliance monitoring.** Re-run this actor monthly for your portfolio. Detect new sanctions hits or adverse news as they emerge.
 
 ## Pricing
 
-| Event | Cost |
-|-------|------|
-| Per entity enriched | **$0.025** |
+Pay per entity enriched. See the [Apify listing](https://apify.com/george.the.developer/entity-osint-enricher) for the current rate.
 
-- 40 entities for $1.00
-- 400 entities for $10.00
-- 4,000 entities for $100.00
+## 中文简介
 
-Compare: Enterprise OSINT platforms (Recorded Future, Sayari, Dow Jones) charge $10,000-$50,000+/year.
+### 公司尽职调查一键完成
 
----
+输入公司名称，一次获取：OFAC制裁名单检查、企业登记信息、新闻舆情扫描、风险等级综合判断。**五个标签页的手动查询合并为一次API调用。**
 
-## Data Sources
+**适用场景：**
 
-| Source | Coverage |
-|--------|----------|
-| [OFAC SDN List](https://www.treasury.gov/ofac/downloads/sdn.xml) | 18,000+ sanctioned entities, updated daily |
-| [OpenCorporates](https://opencorporates.com) | Corporate registry data from 180+ jurisdictions |
-| [Google News RSS](https://news.google.com) | Real-time news aggregation |
-| Entity Websites | Direct HTTP extraction of contact details |
+- KYC客户身份验证：企业客户入库前的合规筛查
+- 供应商尽调：签约前的制裁与舆情检查
+- 投资筛选：交易管道的初步风险识别
+- 合规监控：定期重跑组合内企业的风险变化
 
----
+[在Apify商店试用](https://apify.com/george.the.developer/entity-osint-enricher)
 
-## Related Actors
+## Related tools
 
-- [OFAC Sanctions Screener](https://apify.com/george.the.developer/ofac-sanctions-screener) � Standalone sanctions-only screening ($0.01/entity)
-- [Website Contact & Lead Scraper Pro](https://apify.com/george.the.developer/website-contact-scraper) � Bulk website contact extraction
-- [Google News Scraper & Brand Monitor](https://apify.com/george.the.developer/google-news-monitor) � News monitoring and sentiment
+- [OFAC Sanctions Screener](https://apify.com/george.the.developer/ofac-sanctions-screener) dedicated sanctions screening
+- [Full Sanctions Screener](https://apify.com/george.the.developer/full-sanctions-screener) multi-list sanctions (OFAC + UN + EU + UK)
+- [Company Enrichment API](https://apify.com/george.the.developer/company-enrichment-api) tech stack, social profiles, contacts
+- [Google News Brand Monitor](https://apify.com/george.the.developer/google-news-monitor) ongoing adverse media monitoring
 
----
+[Browse all actors](https://apify.com/george.the.developer)
 
-## License
+## Support
 
-[MIT](LICENSE) - 2026 The AI Entrepreneur
+Apify: [Entity OSINT Enricher](https://apify.com/george.the.developer/entity-osint-enricher)
+X / Twitter: [@ai_in_it](https://x.com/ai_in_it)
 
----
+## Keywords
 
-## Also Available on RapidAPI
-
-Prefer a standard REST API? This enricher is also available on **[RapidAPI](https://rapidapi.com/georgethedeveloper3046/api/entity-osint-enricher-api)** with simple API key authentication:
-
-- **Free tier**: 5 requests/month
-- **Pro**: $59/month (200 requests)
-- **Ultra**: $149/month (1,000 requests)
-- **Mega**: $349/month (5,000 requests)
-
----
-
-**[Run Entity OSINT Enricher on Apify](https://apify.com/george.the.developer/entity-osint-enricher)** | **[Use on RapidAPI](https://rapidapi.com/georgethedeveloper3046/api/entity-osint-enricher-api)**
+OSINT tool, KYC API, due diligence API, sanctions screening, OFAC screener, corporate registry lookup, entity enrichment, compliance API, adverse media monitoring, company background check, AML compliance, risk intelligence, vendor due diligence, investment screening.
