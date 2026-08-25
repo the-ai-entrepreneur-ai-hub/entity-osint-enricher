@@ -2,7 +2,7 @@
 
 Input a company name. Get back sanctions check, corporate registry lookup, news signals, and risk flags. Built for compliance, KYC, and due diligence teams who need one consolidated result instead of five tab-switching workflows.
 
-[![Run on Apify](https://img.shields.io/badge/Apify-Run%20Actor-0572B8)](https://apify.com/george.the.developer/entity-osint-enricher)
+[![Run on Apify](https://img.shields.io/badge/Apify-Run%20Actor-0572B8)](https://apify.com/george.the.developer/entity-osint-enricher?fpr=bbquoh)
 
 ## The job this does
 
@@ -89,7 +89,7 @@ flowchart LR
 
 ## Pricing
 
-Pay per entity enriched. See the [Apify listing](https://apify.com/george.the.developer/entity-osint-enricher) for the current rate.
+Pay per entity enriched. See the [Apify listing](https://apify.com/george.the.developer/entity-osint-enricher?fpr=bbquoh) for the current rate.
 
 ## 中文简介
 
@@ -104,20 +104,20 @@ Pay per entity enriched. See the [Apify listing](https://apify.com/george.the.de
 - 投资筛选：交易管道的初步风险识别
 - 合规监控：定期重跑组合内企业的风险变化
 
-[在Apify商店试用](https://apify.com/george.the.developer/entity-osint-enricher)
+[在Apify商店试用](https://apify.com/george.the.developer/entity-osint-enricher?fpr=bbquoh)
 
 ## Related tools
 
-- [OFAC Sanctions Screener](https://apify.com/george.the.developer/ofac-sanctions-screener) dedicated sanctions screening
-- [Full Sanctions Screener](https://apify.com/george.the.developer/full-sanctions-screener) multi-list sanctions (OFAC + UN + EU + UK)
-- [Company Enrichment API](https://apify.com/george.the.developer/company-enrichment-api) tech stack, social profiles, contacts
-- [Google News Brand Monitor](https://apify.com/george.the.developer/google-news-monitor) ongoing adverse media monitoring
+- [OFAC Sanctions Screener](https://apify.com/george.the.developer/ofac-sanctions-screener?fpr=bbquoh) dedicated sanctions screening
+- [Full Sanctions Screener](https://apify.com/george.the.developer/full-sanctions-screener?fpr=bbquoh) multi-list sanctions (OFAC + UN + EU + UK)
+- [Company Enrichment API](https://apify.com/george.the.developer/company-enrichment-api?fpr=bbquoh) tech stack, social profiles, contacts
+- [Google News Brand Monitor](https://apify.com/george.the.developer/google-news-monitor?fpr=bbquoh) ongoing adverse media monitoring
 
-[Browse all actors](https://apify.com/george.the.developer)
+[Browse all actors](https://apify.com/george.the.developer?fpr=bbquoh)
 
 ## Support
 
-Apify: [Entity OSINT Enricher](https://apify.com/george.the.developer/entity-osint-enricher)
+Apify: [Entity OSINT Enricher](https://apify.com/george.the.developer/entity-osint-enricher?fpr=bbquoh)
 X / Twitter: [@ai_in_it](https://x.com/ai_in_it)
 
 ## Keywords
